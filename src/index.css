@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply m-0 bg-slate-950 font-body text-slate-100 antialiased;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(45, 212, 191, 0.18), transparent 28%),
+    radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.16), transparent 35%),
+    radial-gradient(circle at 50% 80%, rgba(99, 102, 241, 0.14), transparent 30%);
+}
+
+* {
+  @apply border-slate-800;
+}
+
+.glass {
+  @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+}
+
+.section-title {
+  @apply font-display text-3xl font-bold tracking-tight text-white md:text-4xl;
+}
+
+.section-copy {
+  @apply mt-3 max-w-2xl text-slate-300;
+}
+
+.bg-aurora::before,
+.bg-aurora::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 9999px;
+  filter: blur(80px);
+  opacity: 0.35;
+}
+
+.bg-aurora::before {
+  width: 20rem;
+  height: 20rem;
+  background: rgba(14, 165, 233, 0.35);
+  top: 10%;
+  left: -5rem;
+  animation: float 10s ease-in-out infinite;
+}
+
+.bg-aurora::after {
+  width: 22rem;
+  height: 22rem;
+  background: rgba(45, 212, 191, 0.3);
+  bottom: 5%;
+  right: -8rem;
+  animation: float 12s ease-in-out infinite;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.light body {
+  @apply bg-slate-100 text-slate-900;
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(6, 182, 212, 0.12), transparent 30%),
+    radial-gradient(circle at 90% 10%, rgba(59, 130, 246, 0.12), transparent 35%);
+}
+
+html.light .glass {
+  @apply border-slate-200/80 bg-white/70;
+}
+
+html.light .section-title {
+  @apply text-slate-900;
+}
+
+html.light .section-copy {
+  @apply text-slate-600;
+}
+
+html.light * {
+  @apply border-slate-200;
+}
+
+html.light header {
+  @apply border-slate-200 bg-slate-100/85;
+}
+
+html.light a {
+  @apply text-slate-700;
+}
+
+html.light a:hover {
+  @apply text-cyan-700;
+}
+
+html.light .glass {
+  @apply text-slate-800;
+}
+
+html.light .text-slate-300,
+html.light .text-slate-200 {
+  @apply text-slate-700;
+}
+
+html.light .text-cyan-100,
+html.light .text-cyan-200 {
+  @apply text-cyan-800;
+}
+
+html.light input,
+html.light textarea {
+  @apply border-slate-300 bg-white text-slate-900;
+}
