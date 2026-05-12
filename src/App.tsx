@@ -18,8 +18,8 @@ type Project = {
   description: string
   impact: string
   stack: string[]
-  github: string
-  live: string
+  github?: string
+  live?: string
 }
 
 const navLinks = [
@@ -33,6 +33,7 @@ const navLinks = [
 const skills = {
   Languages: ['C++', 'Python', 'JavaScript'],
   Frontend: ['React.js', 'TypeScript', 'Tailwind CSS', 'Bootstrap'],
+  'UI/UX Design': ['Wireframing', 'User Flows', 'Responsive Design', 'Figma', 'Prototyping'],
   Backend: ['Node.js', 'Express', 'Supabase'],
   Databases: ['MongoDB', 'MySQL', 'NoSQL'],
   Tools: ['GitHub', 'Vercel', 'Google Cloud'],
@@ -69,6 +70,36 @@ const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js'],
     github: 'https://github.com/navdeep75557',
     live: 'https://job-connect-pro-weld.vercel.app/',
+  },
+  {
+    title: 'Team Task Manager',
+    description:
+      'Productivity dashboard for organizing team tasks, tracking progress, and keeping work visible across members.',
+    impact:
+      'Combined clean UI/UX, role-aware workflows, and deployment-ready full-stack architecture for real team use.',
+    stack: ['React', 'Node.js', 'Express', 'MongoDB'],
+    github: 'https://github.com/navdeep75557/team-task-manager',
+    live: 'https://team-task-manager-theta-liard.vercel.app/',
+  },
+  {
+    title: 'AI-Powered Predictive Traffic Congestion Dashboard',
+    description:
+      'AI-focused dashboard for predicting and visualizing traffic congestion patterns through clear data views.',
+    impact:
+      'Turns complex prediction data into a usable UI with visual hierarchy, responsive layouts, and actionable insights.',
+    stack: ['React', 'AI/ML', 'Dashboard UI', 'Data Visualization'],
+    github: 'https://github.com/navdeep75557/AI-Powered-Predictive-Traffic-Congestion-Dashboard',
+    live: 'https://ai-powered-predictive-traffic-conge-eta.vercel.app/',
+  },
+  {
+    title: 'Intelligence Fusion Dashboard',
+    description:
+      'Interactive intelligence dashboard that brings multiple data signals into one organized monitoring interface.',
+    impact:
+      'Improves decision-making through clean UI/UX, dashboard structure, and fast access to important visual insights.',
+    stack: ['React', 'Dashboard UI', 'Data Visualization', 'UI/UX'],
+    github: 'https://github.com/navdeep75557/Intelligence_Fusion_Dashboard',
+    live: 'https://intelligence-fusion-dashboard.vercel.app/',
   },
 ]
 
@@ -154,10 +185,10 @@ export default function App() {
               Navdeep Singh
             </h1>
             <p className="mt-3 text-xl text-cyan-200 light:text-cyan-700">
-              Full Stack Developer | Front-End Developer| Back-End Developer
+              Full Stack Developer | Front-End Developer | Back-End Developer | UI/UX Designer
             </p>
             <p className="mt-5 max-w-xl text-slate-300 light:text-slate-700">
-              Building scalable, user-focused web applications.
+              Building scalable, user-focused web applications with clean, intuitive UI/UX.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a
@@ -202,11 +233,12 @@ export default function App() {
           <p className="section-copy">
             I’m Navdeep Singh, a final-year B.Tech Computer Science student at Lovely Professional University with
             hands-on experience in building full-stack web applications. I specialize in React, TypeScript, and
-            Node.js, and I enjoy developing scalable, reliable, and user-focused products that solve real-world
-            problems.
+            Node.js, and I also work on UI/UX design, creating responsive interfaces, user flows, and polished product
+            experiences that solve real-world problems.
           </p>
           <p className="section-copy">
-            I focus on writing clean, maintainable code and building responsive, high-performance interfaces.
+            I focus on writing clean, maintainable code and building responsive, high-performance interfaces with
+            thoughtful visual hierarchy and smooth user interactions.
             Currently, I’m looking for opportunities where I can contribute as a Full Stack or Frontend Developer and
             grow by working on impactful, production-level systems.
           </p>
@@ -256,7 +288,7 @@ export default function App() {
           <p className="mt-2 text-sm text-slate-300 light:text-slate-700">
             For more projects, view on GitHub: github.com/navdeep75557
           </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <motion.article
                 key={project.title}
@@ -276,23 +308,27 @@ export default function App() {
                     </span>
                   ))}
                 </div>
-                <div className="mt-6 flex gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm transition hover:border-cyan-300"
-                  >
-                    <Github size={16} /> GitHub
-                  </a>
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950"
-                  >
-                    <ExternalLink size={16} /> Live Demo
-                  </a>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-3 py-2 text-sm transition hover:border-cyan-300"
+                    >
+                      <Github size={16} /> GitHub
+                    </a>
+                  )}
+                  {project.live && (
+                    <a
+                      href={project.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-3 py-2 text-sm font-semibold text-slate-950"
+                    >
+                      <ExternalLink size={16} /> Live Demo
+                    </a>
+                  )}
                 </div>
               </motion.article>
             ))}
